@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #eef2f6;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1b2a41;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+        }
+        /* --1.Logo-- */
+        #navbar {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        #navbar img {
+            height: 120px;
+            max-width: 100%;
+        }
+        /* --2.Main card-- */
+
+        #mainbox {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(27, 42, 65, 0.12);
+        }
+        .one {
+            flex: 1;
+            background-color: rgb(27, 42, 65);
+            color: #ffffff;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .one h2 {
+            font-size: 32px;
+            margin: 0 0 16px;
+        }
+        .one p {
+            color: #b8c4d6;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .two {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 45px 50px;
+        }
+        /* --3.Log-in / Register tabs-- */
+
+        .header {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            height: 50px;
+            background-color: #eef2f6;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: larger;
+            margin-bottom: 28px;
+        }
+        .header a {
+            display: block;
+            padding: 8px 28px;
+            border-radius: 10px;
+            color: #5b6b80;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .header a:hover {
+            background-color: #dde4ee;
+        }
+        .header a.active {
+            background-color: #ffffff;
+            color: #1b2a41;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+        /* --4.Form-- */
+
+        .field {
+            margin-bottom: 14px;
+        }
+        .field label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="tel"],
+        .field input[type="password"] {
+            display: block;
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            font-size: 16px;
+            background-color: #ffffff;
+            border: 2px solid #d8dbdf;
+            border-radius: 7px;
+        }
+        .field input:focus {
+            outline: none;
+            border-color: #2f5bea;
+        }
+        .field input.invalid {
+            border-color: #d93025;
+        }
+        .hint {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: #5b6b80;
+        }
+        .error {
+            display: block;
+            min-height: 18px;
+            margin-top: 4px;
+            font-size: 13px;
+            color: #d93025;
+        }
+        /* --5.Terms checkbox-- */
+        .terms label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        .terms input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #2f5bea;
+        }
+        .button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px;
+            background-color: #2f5bea;
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .button:hover {
+            background-color: #2449c4;
+        }
+        /* --6.Mobile-- */
+
+        @media (max-width: 720px) {
+            #mainbox {
+                flex-direction: column;
+            }
+            .one {
+                padding: 32px 28px;
+            }
+            .one h2 {
+                font-size: 24px;
+            }
+            .two {
+                padding: 32px 24px;
+            }
+        }
+        body {
+            color: #151d38;
+            background-color: #f3f8fc;
+            background-image:
+                radial-gradient(circle at 8% 12%, rgba(41, 156, 243, 0.28), transparent 38%),
+                radial-gradient(circle at 92% 88%, rgba(37, 217, 139, 0.30), transparent 40%),
+                radial-gradient(rgba(21, 29, 56, 0.10) 1px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 22px 22px;
+        }
+        #navbar img {
+            display: block;
+            width: 380px;
+            max-width: 100%;
+            height: auto;
+            background-color: #eef2f6; /* same colour as the logo image */
+            padding: 12px;
+            border-radius: 30px;
+            box-shadow: 0 4px 16px rgba(21, 29, 56, 0.08);
+        }
+        #mainbox {
+            box-shadow: 0 20px 50px rgba(21, 29, 56, 0.16);
+        }
+        .one {
+            background: linear-gradient(150deg, #151d38 35%, #124a70 70%, #0b7259);
+        }
+        .one p {
+            color: #dbe7f3;
+        }
+        .header {
+            background-color: #edf4fa;
+        }
+        .header a:hover {
+            background-color: #e1faeb;
+        }
+        .header a.active {
+            background-color: #ffffff;
+            color: #067a4e;
+        }
+        .field input:focus {
+            border-color: #1d78d6;
+            box-shadow: 0 0 0 3px rgba(41, 156, 243, 0.2);
+        }
+        .field input.invalid {
+            border-color: #d93025;
+        }
+        .terms input[type="checkbox"] {
+            accent-color: #067a4e;
+        }
+        .button {
+            background: linear-gradient(90deg, #1d68c9, #067a4e);
+            font-weight: 600;
+            transition: filter 0.2s;
+        }
+        .button:hover {
+            filter: brightness(1.12);
+        }
+        .button:focus-visible,
+        .header a:focus-visible {
+            outline: 3px solid #299cf3;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar">
+        <img src="Logo.jpg" alt="StudyPlanner: Plan. Study. Succeed.">
+    </div>
+
+    <div id="mainbox">
+        <div class="one">
+            <h2>Create an account or sign in</h2>
+            <p>Register once with your details, then log in any time with your email and password.</p>
+        </div>
+
+        <div class="two">
+            <div class="header">
+                <a href="index.html">Log-in</a>
+                <a href="Register_page.html" class="active">Register</a>
+            </div>
+
+            <form id="registerForm" novalidate>
+                <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" autocomplete="name">
+                    <span class="error" id="fullNameError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" autocomplete="email">
+                    <span class="error" id="emailError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="mobile">Mobile number</label>
+                    <input type="tel" id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel">
+                    <span class="error" id="mobileError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" autocomplete="new-password">
+                    <p class="hint">Use 8 or more characters with letters and numbers.</p>
+                    <span class="error" id="passwordError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password" id="confirmPassword" autocomplete="new-password">
+                    <span class="error" id="confirmPasswordError"></span>
+                </div>
+
+                <div class="field terms">
+                    <label>
+                        <input type="checkbox" id="terms">
+                        I agree to the terms and conditions
+                    </label>
+                    <span class="error" id="termsError"></span>
+                </div>
+
+                <button class="button" type="submit">Create account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        var form = document.getElementById("registerForm");
+
+        var fullName = document.getElementById("fullName");
+        var email = document.getElementById("email");
+        var mobile = document.getElementById("mobile");
+        var password = document.getElementById("password");
+        var confirmPassword = document.getElementById("confirmPassword");
+        var terms = document.getElementById("terms");
+
+        // Allow only digits in the mobile field
+        mobile.addEventListener("input", function () {
+            mobile.value = mobile.value.replace(/\D/g, "");
+        });
+
+        function showError(input, errorId, message) {
+            document.getElementById(errorId).textContent = message;
+            if (input.type !== "checkbox") {
+                input.classList.toggle("invalid", message !== "");
+            }
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var valid = true;
+
+            // Full name
+            if (fullName.value.trim() === "") {
+                showError(fullName, "fullNameError", "Enter your full name.");
+                valid = false;
+            } else {
+                showError(fullName, "fullNameError", "");
+            }
+
+            // Email
+            if (email.value.trim() === "") {
+                showError(email, "emailError", "Enter your email.");
+                valid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+                showError(email, "emailError", "Enter a valid email address.");
+                valid = false;
+            } else {
+                showError(email, "emailError", "");
+            }
+
+            // Mobile: exactly 10 digits
+            if (!/^[0-9]{10}$/.test(mobile.value)) {
+                showError(mobile, "mobileError", "Enter a 10-digit mobile number.");
+                valid = false;
+            } else {
+                showError(mobile, "mobileError", "");
+            }
+
+            // Password: 8+ characters with at least one letter and one number
+            if (password.value.length < 8 ||
+                !/[A-Za-z]/.test(password.value) ||
+                !/[0-9]/.test(password.value)) {
+                showError(password, "passwordError", "Use 8 or more characters with letters and numbers.");
+                valid = false;
+            } else {
+                showError(password, "passwordError", "");
+            }
+
+            // Confirm password
+            if (confirmPassword.value === "") {
+                showError(confirmPassword, "confirmPasswordError", "Confirm your password.");
+                valid = false;
+            } else if (confirmPassword.value !== password.value) {
+                showError(confirmPassword, "confirmPasswordError", "Passwords do not match.");
+                valid = false;
+            } else {
+                showError(confirmPassword, "confirmPasswordError", "");
+            }
+
+            // Terms
+            if (!terms.checked) {
+                showError(terms, "termsError", "Accept the terms and conditions to continue.");
+                valid = false;
+            } else {
+                showError(terms, "termsError", "");
+            }
+
+            // Everything is valid, so go to the dashboard
+            if (valid) {
+                window.location.href = "Dashboard.html";
+            }
+        });
+    </script>
+</body>
+</html>

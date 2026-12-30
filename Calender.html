@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner | Calender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background-color: #fafbff;
+        color: #151d38;
+      }
+      .dashboard {
+        display: flex;
+        min-height: 100vh;
+      }
+      /* =========================
+           1. SIDEBAR
+        ========================== */
+
+      .sidebar {
+        width: 195px;
+        min-width: 195px;
+        min-height: 100vh;
+        background: #ffffff;
+        border: 1px solid #edf0f6;
+        padding: 30px 15px;
+        display: flex;
+        flex-direction: column;
+      }
+      .logo {
+        text-align: center;
+        padding-bottom: 35px;
+        border-bottom: 2px solid #edf0f6;
+      }
+      .logo-icon {
+        font-size: 65px;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #299cf3, #25d98b);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .logo h2 {
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .nav-menu {
+        margin-top: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-bottom: 1px solid #edf0f6;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: #151d38;
+        padding: 15px 12px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      .nav-menu a:hover,
+      .nav-menu a.active {
+        background-color: #e1faeb;
+        color: #07945d;
+      }
+      .nav-icon {
+        font-size: 21px;
+      }
+      .sidebar-bottom {
+        margin-top: 600px;
+        padding: 20px 15px;
+        background: linear-gradient(135deg, #e6fff1, #eaf3ff);
+        border-radius: 20px;
+      }
+
+      .sidebar-bottom span {
+        color: #18b78b;
+        font-size: 35px;
+      }
+
+      .sidebar-bottom h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        margin: 10px 0;
+        line-height: 1.5;
+      }
+
+      .sidebar-bottom .line {
+        width: 75%;
+        height: 3px;
+        background: linear-gradient(to right, #35e88c, #258df8);
+        border-radius: 10px;
+        transform: rotate(-8deg);
+      }
+      /* =========================
+           2. MAIN CONTENT & TOP BAR
+        ========================== */
+
+        .main-content {
+        flex: 1;
+        min-width: 0;
+        padding: 28px 30px;
+        background-color: #fcfcff;
+        background-image: radial-gradient(#e8edf5 0.8px, transparent 0.8px);
+        background-size: 15px 15px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+      .date-box {
+        background: white;
+        border: 1px solid #edf0f6;
+        border-radius: 30px;
+        font-size: 13px;
+        padding: 12px 18px;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .notification {
+        font-size: 22px;
+      }
+      .profile {
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        background: #111831;
+        color: white;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+       .page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 18px;
+        margin: 12px 0 24px;
+        flex-wrap: wrap;
+        margin: 12px 0 24px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: #07945d;
+      }
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(36px, 3vw, 42px);
+        line-height: 1.3;
+      }
+      .page-heading p {
+        color: #788096;
+        font-size: 16px;
+        margin-top: 9px;
+        max-width: 640px;
+        line-height: 1.6;
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #36db98, #258cf7);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .primary-btn,
+      .secondary-btn {
+        border-radius: 30px;
+        padding: 11px 17px;
+        font-weight: 700;
+        transition: 0.2s;
+      }
+      .primary-btn {
+        border: 0;
+        background: linear-gradient(90deg, #36db98, #258cf7);
+        color: #fff;
+        box-shadow: 0 5px 15px #37bcad2b;
+      }
+
+      /* =========================
+           3.Cards
+        ========================== */
+
+      .card {
+        background: #fff;
+        border: 1px solid #edf0f6;
+        border-radius: 21px;
+        padding: 22px;
+        box-shadow: 0 3px 12px #17213b08;
+        min-width: 0;
+        height: auto;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      #con {
+        line-height: 1.7rem;
+        padding: 11px ;
+      }
+      .muted {
+        font-size: 13px;
+        color: #788096;
+      }
+      .calendar-card {
+        padding: 25px;
+      }
+      .calendar-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .calendar-toolbar h2 {
+        font-size: 23px;
+        margin-bottom: 4px;
+      }
+      .calendar-controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .secondary-btn {
+        border: 1px solid #dfe5f0;
+        background: #fff;
+        color: #151d38;
+      }
+      .arrow-btn {
+        width: 42px;
+        padding: 10px;
+      }
+      .secondary-btn:hover {
+        background: #e1faeb;
+        color: #07945d;
+      }
+      /* =========================
+         4. CALENDAR
+      ========================== */
+
+      .calendar-legend {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 12px 0 18px;
+        border-bottom: 1px solid #edf0f6;
+        font-size: 12px;
+        color: #788096;
+      }
+      .calendar-legend span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .study-dot {
+        background: #27b980;
+      }
+      .exam-dot {
+        background: #f07878;
+      }
+      .reminder-dot {
+        background: #8a70df;
+      }
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+      .weekday {
+        text-align: center;
+        padding: 15px 5px;
+        color: #788096;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .calendar-day {
+        min-height: 112px;
+        border-top: 1px solid #edf0f6;
+        border-right: 1px solid #edf0f6;
+        border-left: 1px solid #edf0f6;
+        padding: 9px 8px;
+        min-width: 0;
+      }      
+      .calendar-day:nth-child(7n + 7) {
+        border-right: 0;
+      }
+      .calendar-day.outside {
+        opacity: 0.38;
+      }
+      .day-number {
+        width: 29px;
+        height: 29px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-size: 13px;
+        margin-bottom: 7px;
+      }
+      .calendar-day.today .day-number {
+        background: linear-gradient(135deg, #36db98, #258cf7);
+        color: #fff;
+        font-weight: 800;
+      }
+      .calendar-event {
+        font-size: 10px;
+        line-height: 1.35;
+        padding: 5px 6px;
+        border-radius: 6px;
+        margin: 4px 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .calendar-event.study {
+        background: #e0fbed;
+        color: #087a4c;
+      }
+      .calendar-event.exam {
+        background: #ffe5e7;
+        color: #c33d52;
+      }
+      .calendar-event.reminder {
+        background: #eee9ff;
+        color: #7256d6;
+      }
+      /* =========================
+         5. UPCOMING EVENTS
+      ========================== */
+      .agenda-card {
+        margin-top: 20px;
+      }
+      .agenda-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 0;
+        border-top: 1px solid #edf0f6;
+      }
+      .agenda-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+      }
+      .study-icon {
+        background: #e0fbed;
+      }
+      .exam-icon {
+        background: #ffe5e7;
+      }
+      .reminder-icon {
+        background: #eee9ff;
+      }
+      .agenda-item strong {
+        font-size: 14px;
+      }
+      .agenda-item p {
+        margin-top: 3px;
+      }
+      .event-date {
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 700;
+        color: #07945d;
+      }
+
+      /* =========================
+         6. RESPONSIVE
+      ========================== */
+      @media (max-width: 850px) {
+        .sidebar {
+          width: 75px;
+          min-width: 75px;
+          padding: 20px 8px;
+        }
+        .logo h2,
+        .logo span,
+        .nav-text,
+        .sidebar-bottom {
+          display: none;
+        }
+        .logo-icon {
+          font-size: 38px;
+        }
+        .nav-menu a {
+          justify-content: center;
+          padding: 13px 5px;
+        }
+        .main-content {
+          padding: 20px 15px;
+        }
+      }
+      @media (max-width: 650px) {
+        .main-content {
+          padding: 15px 10px;
+        }
+        .card {
+          padding: 15px;
+        }
+        .calendar-card {
+          padding: 12px;
+        }
+        .date-box {
+          font-size: 11px;
+          padding: 10px;
+        }
+        .page-heading p {
+          font-size: 14px;
+        }
+        .calendar-day {
+          min-height: 85px;
+          padding: 6px 3px;
+        }
+        .day-number {
+          width: 25px;
+          height: 25px;
+          font-size: 11px;
+        }
+        .calendar-event {
+          font-size: 9px;
+          padding: 4px 3px;
+        }
+        .weekday {
+          font-size: 10px;
+          padding: 10px 2px;
+        }
+        .calendar-legend {
+          gap: 10px;
+        }
+      }
+      
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="navbar">
+          <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <h2>Smart<br />Study Planner</h2>
+            <span>Plan. Study. Succeed.</span>
+          </div>
+
+          <div class="nav-menu">
+            <a href="Dashboard.html">
+              <span class="nav-icon">⌂</span>
+              <span class="nav-text">Overview</span>
+            </a>
+            <a href="MySubjects.html">
+              <span class="nav-icon">▣</span>
+              <span class="nav-text">My Subjects</span>
+            </a>
+            <a href="StudyPlan.html">
+              <span class="nav-icon">▦</span>
+              <span class="nav-text">Study Plan</span>
+            </a>
+            <a href="Calender.html" class="active">
+              <span class="nav-icon">▥</span>
+              <span class="nav-text">Calendar</span>
+            </a>
+            <a href="#">
+              <span class="nav-icon">♧</span>
+              <span class="nav-text">Progress</span>
+            </a>
+            <a href="Settings.html">
+              <span class="nav-icon">⚙</span>
+              <span class="nav-text">Settings</span>
+            </a>
+          </div>
+
+          <div class="sidebar-bottom">
+            <span>✦</span>
+            <h3>Dream Big.<br />Study Smart.</h3>
+            <div class="line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-content">
+        <!-- TOP BAR -->
+        <header class="topbar">
+          <div class="date-box">▦ Today • <strong>Tue, Dec 1, 2026</strong></div>
+          <div class="top-actions">
+            <div class="notification">♧</div>
+            <div class="profile">M</div>
+          </div>
+        </header>
+
+        <!-- PAGE HEADING -->
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">Stay organised</div>
+            <h1>Your <span class="gradient-text">Calendar</span></h1>
+            <p>
+              Keep track of your study sessions, upcoming exams and important
+              study days.
+            </p>
+          </div>
+          <button class="primary-btn" id="todayBtn" type="button">
+            ◎ Today
+          </button>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="card calender-card">
+            <div class="calendar-toolbar">
+                <div id="con">
+                    <h2>December 2026</h2>
+                    <p class="muted">Your monthly study overview.</p>
+                </div>
+                <div class="calendar-controls">
+                    <button class="secondary-btn arrow-btn">←</button>
+                    <button class="secondary-btn" id="currentMonth">This month</button>
+                    <button class="secondary-btn arrow-btn">→</button>
+                </div>
+            </div>
+
+            <div class="calendar-legend">
+              <span><i class="legend-dot study-dot"></i> Study session</span>
+              <span><i class="legend-dot exam-dot"></i> Exam</span>
+              <span><i class="legend-dot reminder-dot"></i> Reminder</span>
+            </div>
+
+          <div class="calendar-grid" id="calendarGrid">
+            <div class="weekday">Sun</div>
+            <div class="weekday">Mon</div>
+            <div class="weekday">Tue</div>
+            <div class="weekday">Wed</div>
+            <div class="weekday">Thu</div>
+            <div class="weekday">Fri</div>
+            <div class="weekday">Sat</div>
+
+            <div class="calendar-day outside">
+              <div class="day-number">29</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">30</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">1</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">2</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">3</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">4</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">5</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">6</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">7</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">8</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">9</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">10</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">11</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">12</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">13</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">14</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">15</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">16</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">17</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">18</div>
+            </div>
+            <div class="calendar-day today">
+              <div class="day-number">19</div>
+              <div class="calendar-event study">Study session</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">20</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">21</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">22</div>
+              <div class="calendar-event study">Math revision</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">23</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">24</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">25</div>
+              <div class="calendar-event reminder">Exam reminder</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">26</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">27</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">28</div>
+              <div class="calendar-event exam">Physics exam</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">29</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">30</div>
+            </div>
+            <div class="calendar-day">
+              <div class="day-number">31</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">1</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">2</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">3</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">4</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">5</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">6</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">7</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">8</div>
+            </div>
+            <div class="calendar-day outside">
+              <div class="day-number">9</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPCOMING EVENTS -->
+        <div class="card agenda-card">
+          <div class="card-heading">
+            <h2>Upcoming events</h2>
+            <p class="muted">A quick look at your next study milestones</p>
+          </div>
+
+          <div class="agenda-item">
+            <span class="agenda-icon study-icon">📘</span>
+            <div>
+              <strong>Mathematics revision</strong>
+              <p class="muted">Study session · 9:00 AM</p>
+            </div>
+            <span class="event-date">Today</span>
+          </div>
+
+          <div class="agenda-item">
+            <span class="agenda-icon exam-icon">📝</span>
+            <div>
+              <strong>Physics examination</strong>
+              <p class="muted">Upcoming exam · Dec 28</p>
+            </div>
+            <span class="event-date">Exam</span>
+          </div>
+
+          <div class="agenda-item">
+            <span class="agenda-icon reminder-icon">🔔</span>
+            <div>
+              <strong>Weekly study review</strong>
+              <p class="muted">Review completed topics and plan the next week</p>
+            </div>
+            <span class="event-date">Weekly</span>
+          </div>
+        </div>
+
+    
+</body>
+</html>
